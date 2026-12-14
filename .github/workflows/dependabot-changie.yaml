@@ -10,5 +10,5 @@ jobs:
       issues: write
       repository-projects: write
       contents: write
-    uses: evolve-platform/terraform-github-workflows/.github/workflows/dependabot-changie-v1.yaml@a7b03e3197bfdd5883f451854fce85375c2dc2e0 # v0.0.1
+    uses: evolve-platform/terraform-github-workflows/.github/workflows/dependabot-changie-v1.yaml@f75d7fbf426373117f4d36993d0859109c2e5097 # v0.1.0
     secrets: inherit
