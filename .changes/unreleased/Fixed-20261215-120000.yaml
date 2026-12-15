@@ -1,0 +1,5 @@
+kind: Fixed
+body: '`modules/deploy-managed` ignores `client` and `client_version` on the Cloud Run
+  service. gcloud and the deploy workflow set them on every deploy, so without this
+  every apply after a deploy planned to null them again'
+time: 2026-12-15T12:00:00.000000+01:00

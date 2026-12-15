@@ -21,6 +21,8 @@ module "service" {
 ```hcl
 lifecycle {
   ignore_changes = [
+    client,
+    client_version,
     template[0].annotations,
     template[0].containers[0].image,
     template[0].containers[0].env,

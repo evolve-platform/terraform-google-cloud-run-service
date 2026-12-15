@@ -57,8 +57,15 @@ LIFECYCLE = """
   # tool rewrites a container in place rather than reordering. The reverse-proxy
   # sidecar is deliberately not covered -- Terraform owns its image and its whole
   # environment, so those land on the apply rather than waiting for a release.
+  # `client` and `client_version` are in the list because whatever creates a
+  # revision stamps them: gcloud and the deploy workflow set them on every
+  # deploy, and the provider reads them back as drift. Terraform does not manage
+  # them, so left out of this list every apply after a deploy would plan to null
+  # them and revert what the deploy pipeline wrote.
   lifecycle {
     ignore_changes = [
+      client,
+      client_version,
       template[0].annotations,
       template[0].containers[0].image,
       template[0].containers[0].command,
